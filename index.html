@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#05070d">
 <meta name="description" content="One hub for a network of dedicated roller coaster and theme park fan websites. Choose your park and explore its rides, records, history and attractions.">
-<title>COASTERHUB — One World. Twenty Parks. Endless Airtime.</title>
+<title>COASTERHUB — One World. Thirty Parks. Endless Airtime.</title>
 
 <!-- Same fonts as the individual park sites. Optional: the page falls back to system fonts if they cannot load. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -203,6 +203,21 @@ img{display:block;max-width:100%}
 }
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 
+
+/* Mobile: show first 5 parks per region, rest behind "Load more" */
+.load-more{display:none}
+@media (max-width:640px){
+  .park-grid:not(.expanded) > li:nth-child(n+6){display:none}
+  .load-more{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;padding:16px 20px;
+    border-radius:14px;border:1px solid rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.08);
+    color:#fff;font:inherit;font-size:12px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;cursor:pointer;
+    transition:.3s var(--ease)
+  }
+  .load-more:hover,.load-more:active{background:rgba(var(--accent-rgb),.18);border-color:var(--accent)}
+  .load-more.is-hidden{display:none}
+}
+
 /* ===================== RESPONSIVE ===================== */
 @media (max-width:980px){
   .hero-content{grid-template-columns:1fr;gap:30px;padding-bottom:60px}
@@ -254,7 +269,7 @@ img{display:block;max-width:100%}
     <div class="hero-content">
       <div>
         <div class="eyebrow"><span class="live-dot"></span>A network of dedicated park websites</div>
-        <h1 id="hero-title">One world.<br><span class="blue">Twenty parks.</span><br><span class="red">Endless airtime.</span></h1>
+        <h1 id="hero-title">One world.<br><span class="blue">Thirty parks.</span><br><span class="red">Endless airtime.</span></h1>
         <p class="hero-copy">Explore dedicated roller coaster and theme park websites built for enthusiasts. Choose your park and discover its rides, records, history, and attractions.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#europe">Choose your park
@@ -266,8 +281,8 @@ img{display:block;max-width:100%}
       <aside class="hero-panel" aria-label="Network status">
         <div class="panel-label">Network status</div>
         <div class="panel-stats">
-          <div class="mini-stat ok"><b id="statOn">3</b><span>Parks open</span></div>
-          <div class="mini-stat"><b id="statOff">17</b><span>Coming soon</span></div>
+          <div class="mini-stat ok"><b id="statOn">5</b><span>Parks open</span></div>
+          <div class="mini-stat"><b id="statOff">25</b><span>Coming soon</span></div>
         </div>
         <p class="panel-note">Open parks have a live website. Parks marked <strong>Coming soon</strong> are still in development.</p>
       </aside>
@@ -285,6 +300,7 @@ img{display:block;max-width:100%}
         <p class="region-intro">From Polish record-breakers to German themed masterpieces. Open a park to enter its dedicated site.</p>
       </div>
       <ul class="park-grid" id="grid-europe"></ul>
+      <button type="button" class="load-more" data-grid="grid-europe" aria-controls="grid-europe" aria-expanded="false">Load more parks</button>
     </div>
   </section>
 
@@ -298,6 +314,7 @@ img{display:block;max-width:100%}
         <p class="region-intro">Home of the steel giants and the legendary parks that shaped the modern roller coaster.</p>
       </div>
       <ul class="park-grid" id="grid-america"></ul>
+      <button type="button" class="load-more" data-grid="grid-america" aria-controls="grid-america" aria-expanded="false">Load more parks</button>
     </div>
   </section>
 
@@ -341,29 +358,39 @@ img{display:block;max-width:100%}
    status  'available' | 'comingSoon'  url     destination of the park's own website
    ===================================================================== */
 const PARKS = [
-  /* ---------- EUROPEAN THEME PARKS ---------- */
+  /* ---------- EUROPEAN THEME PARKS (ranked best to worst) ---------- */
   { id:'energylandia',            name:'Energylandia',              region:'europe',  place:'Poland',          image:'energylandia.jpg',            status:'available',  url:'https://airtimedynamics.github.io/energylandia-fans/' },
-  { id:'phantasialand',           name:'Phantasialand',             region:'europe',  place:'Germany',         image:'phantasialand.jpg',           status:'comingSoon', url:'' },
   { id:'europa-park',             name:'Europa-Park',               region:'europe',  place:'Germany',         image:'europa_park.jpg',             status:'available', url:'https://airtimedynamics.github.io/europa-park-fans/' },
+  { id:'phantasialand',           name:'Phantasialand',             region:'europe',  place:'Germany',         image:'phantasialand.jpg',           status:'comingSoon', url:'' },
   { id:'efteling',                name:'Efteling',                  region:'europe',  place:'Netherlands',     image:'efteling.jpg',                status:'comingSoon', url:'' },
   { id:'portaventura',            name:'PortAventura',              region:'europe',  place:'Spain',           image:'portaventura.jpg',            status:'comingSoon', url:'' },
   { id:'alton-towers',            name:'Alton Towers',              region:'europe',  place:'United Kingdom',  image:'alton_towers.jpg',            status:'comingSoon', url:'' },
-  { id:'walibi-holland',          name:'Walibi Holland',            region:'europe',  place:'Netherlands',     image:'walibi_holland.jpg',          status:'comingSoon', url:'' },
-  { id:'parc-asterix',            name:'Parc Astérix',              region:'europe',  place:'France',          image:'parc_asterix.jpg',            status:'comingSoon', url:'' },
   { id:'liseberg',                name:'Liseberg',                  region:'europe',  place:'Sweden',          image:'liseberg.jpg',                status:'comingSoon', url:'' },
+  { id:'parc-asterix',            name:'Parc Astérix',              region:'europe',  place:'France',          image:'parc_asterix.jpg',            status:'comingSoon', url:'' },
+  { id:'toverland', name:'Toverland', region:'europe', place:'Netherlands', image:'toverland.jpg', status:'comingSoon', url:'' },
+  { id:'heide-park', name:'Heide Park Resort', region:'europe', place:'Germany', image:'heide_park.jpg', status:'comingSoon', url:'' },
+  { id:'thorpe-park',              name:'Thorpe Park',               region:'europe',  place:'United Kingdom',  image:'thorpe_park.jpg',             status:'comingSoon', url:'' },
+  { id:'walibi-holland',          name:'Walibi Holland',            region:'europe',  place:'Netherlands',     image:'walibi_holland.jpg',          status:'comingSoon', url:'' },
   { id:'gardaland',               name:'Gardaland',                 region:'europe',  place:'Italy',           image:'gardaland.jpg',               status:'comingSoon', url:'' },
+  { id:'tivoli-gardens', name:'Tivoli Gardens', region:'europe', place:'Denmark', image:'tivoli_gardens.jpg', status:'comingSoon', url:'' },
+  { id:'blackpool-pleasure-beach', name:'Blackpool Pleasure Beach', region:'europe', place:'United Kingdom', image:'blackpool_pleasure_beach.jpg', status:'comingSoon', url:'' },
 
-  /* ---------- AMERICAN THEME PARKS ---------- */
+  /* ---------- AMERICAN THEME PARKS (ranked best to worst) ---------- */
   { id:'cedar-point',             name:'Cedar Point',               region:'america', place:'Ohio, United States',          image:'cedar_point.jpg',              status:'available',  url:'https://airtimedynamics.github.io/cedar_point-fans/' },
   { id:'six-flags-magic-mountain',name:'Six Flags Magic Mountain',  region:'america', place:'California, United States',    image:'six_flags_magic_mountain.jpg', status:'available', url:'https://airtimedynamics.github.io/sf_magicmountain-fans/' },
-  { id:'kings-island',            name:'Kings Island',              region:'america', place:'Ohio, United States',          image:'kings_island.jpg',             status:'comingSoon', url:'' },
-  { id:'hersheypark',             name:'Hersheypark',               region:'america', place:'Pennsylvania, United States',  image:'hersheypark.jpg',              status:'comingSoon', url:'' },
-  { id:'busch-gardens-tampa-bay', name:'Busch Gardens Tampa Bay',   region:'america', place:'Florida, United States',       image:'busch_gardens_tampa_bay.jpg',  status:'comingSoon', url:'' },
-  { id:'islands-of-adventure',    name:'Islands of Adventure',      region:'america', place:'Florida, United States',       image:'islands_of_adventure.jpg',     status:'comingSoon', url:'' },
   { id:'six-flags-over-texas',    name:'Six Flags Over Texas',      region:'america', place:'Texas, United States',         image:'six_flags_over_texas.jpg',     status:'available',  url:'https://airtimedynamics.github.io/sf_overtexas-fans/' },
-  { id:'carowinds',               name:'Carowinds',                 region:'america', place:'North Carolina and South Carolina, United States', image:'carowinds.jpg', status:'comingSoon', url:'' },
+  { id:'kings-island',            name:'Kings Island',              region:'america', place:'Ohio, United States',          image:'kings_island.jpg',             status:'comingSoon', url:'' },
+  { id:'busch-gardens-williamsburg', name:'Busch Gardens Williamsburg', region:'america', place:'Virginia, United States', image:'busch_gardens_williamsburg.jpg', status:'comingSoon', url:'' },
+  { id:'hersheypark',             name:'Hersheypark',               region:'america', place:'Pennsylvania, United States',  image:'hersheypark.jpg',              status:'comingSoon', url:'' },
+  { id:'islands-of-adventure',    name:'Islands of Adventure',      region:'america', place:'Florida, United States',       image:'islands_of_adventure.jpg',     status:'comingSoon', url:'' },
+  { id:'busch-gardens-tampa-bay', name:'Busch Gardens Tampa Bay',   region:'america', place:'Florida, United States',       image:'busch_gardens_tampa_bay.jpg',  status:'comingSoon', url:'' },
+  { id:'dollywood',               name:'Dollywood',                 region:'america', place:'Tennessee, United States',     image:'dollywood.jpg',                status:'comingSoon', url:'' },
+  { id:'silver-dollar-city', name:'Silver Dollar City', region:'america', place:'Missouri, United States', image:'silver_dollar_city.jpg', status:'comingSoon', url:'' },
   { id:'knotts-berry-farm',       name:"Knott's Berry Farm",        region:'america', place:'California, United States',    image:'knotts_berry_farm.jpg',        status:'comingSoon', url:'' },
-  { id:'six-flags-great-adventure',name:'Six Flags Great Adventure',region:'america', place:'New Jersey, United States',    image:'six_flags_great_adventure.jpg',status:'comingSoon', url:'' }
+  { id:'six-flags-great-adventure',name:'Six Flags Great Adventure',region:'america', place:'New Jersey, United States',    image:'six_flags_great_adventure.jpg',status:'comingSoon', url:'' },
+  { id:'carowinds',               name:'Carowinds',                 region:'america', place:'North Carolina and South Carolina, United States', image:'carowinds.jpg', status:'comingSoon', url:'' },
+  { id:'kennywood', name:'Kennywood', region:'america', place:'Pennsylvania, United States', image:'kennywood.jpg', status:'comingSoon', url:'' },
+  { id:'six-flags-great-america', name:'Six Flags Great America', region:'america', place:'Illinois, United States', image:'six_flags_great_america.jpg', status:'comingSoon', url:'' }
 ];
 
 /* =====================================================================
@@ -457,6 +484,17 @@ function render() {
 document.getElementById('heroImg').addEventListener('error', e => { e.target.style.display = 'none'; });
 
 render();
+// Mobile "Load more": CSS hides parks 6+ on small screens until the grid is expanded
+document.querySelectorAll('.load-more').forEach(btn => {
+  const grid = document.getElementById(btn.dataset.grid);
+  if (grid.children.length <= 5) btn.classList.add('is-hidden');
+  btn.addEventListener('click', () => {
+    grid.classList.add('expanded');
+    btn.setAttribute('aria-expanded', 'true');
+    btn.classList.add('is-hidden');
+  });
+});
+
 </script>
 </body>
 </html>
